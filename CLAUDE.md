@@ -1,6 +1,11 @@
-@AGENTS.md
+# CLAUDE.md
 
-<!-- Single source of truth is AGENTS.md (shared with Codex and other tools). Add Claude-only rules below this line only if they cannot live in AGENTS.md. -->
+Read [AGENTS.md](AGENTS.md) first: it is the shared agent contract for this
+repository (the learning-lane split between owner-written core and
+agent-written peripheral, SDD rules, gateway boundaries, the public-data
+policy) and applies to Claude Code in full. The spec is [SDD.md](SDD.md)
+(single file while small); decisions live in
+[DECISION-LOG.md](DECISION-LOG.md).
 
 ## Security reviews go to Codex
 
