@@ -9,7 +9,7 @@ policy) and applies to Claude Code in full. The spec is [SDD.md](SDD.md)
 
 ## Security reviews go to Codex
 
-Claude-only rule — the reason is Fable-specific, and in AGENTS.md it would just tell Codex to delegate to itself. Ecosystem-wide; the full version lives in tick-like's CLAUDE.md.
+Claude-only rule — the reason is Fable-specific, and in AGENTS.md it would just tell Codex to delegate to itself. Ecosystem-wide; the full version lives in ephemeris's CLAUDE.md.
 
 Adversarial security / threat-model reviews — red-teaming the SDD, abuse-case analysis of the proxy surface, attack-surface probing of future code — are **delegated to Codex** (`codex:rescue` or the codex plugin), not run by Claude in the first person.
 

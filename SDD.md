@@ -95,7 +95,7 @@ Build mode: peripheral by default (may be agent-built outright); promoted to lea
 
 Each milestone runs the same loop: concept session first (agent explains the Go machinery involved), the agent sets a concrete assignment, the owner implements, critique pass, improve together. One milestone = one PR; the usual bot-review cycle applies.
 
-The learning process itself is selfos material: once atlas's intake matures, these milestone sessions are expected to surface there as knowledge-domain evidence through the normal tick-like → atlas paths — never through any tollgate↔atlas coupling (§3 blindness stands).
+The learning process itself is selfos material: once atlas's intake matures, these milestone sessions are expected to surface there as knowledge-domain evidence through the normal ephemeris → atlas paths — never through any tollgate↔atlas coupling (§3 blindness stands).
 
 - **M1** — transparent single-provider proxy; usage from JSON responses appended to JSONL. (net/http, ReverseProxy, JSON decoding, error idioms.)
 - **M2** — SSE streaming passthrough with usage capture from the final chunk. (bufio, io.TeeReader, flushing, context cancellation.)
