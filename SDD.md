@@ -1,7 +1,7 @@
 # tollgate — System Design Document
 
 **Version:** 0.1
-**Status:** Draft — pre-grill; single file while small (splits into `spec/` per-§ on growth)
+**Status:** Draft / refinement — pre-grill; Track B learning lane; no delegated Go core implementation authorized; single file while small (splits into `spec/` per-§ on growth)
 **Project:** tollgate — local LLM gateway with a spend dashboard
 **Primary goal:** One OpenAI-compatible endpoint on localhost that meters every direct-API LLM call the selfos pipelines make and routes each request to the cheapest sanctioned provider without breaching free daily quotas.
 **Secondary goal:** The owner's Go (+ TypeScript) learning project — core code is written by the owner in pair-learning mode.

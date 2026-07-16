@@ -1,6 +1,10 @@
 # tollgate — agent instructions
 
-Design-stage project: no code yet; the primary artifact is `SDD.md` (single file while small; splits into `spec/` one-file-per-§ when it grows — atlas/exp2res precedent).
+Refinement-stage project in the Track B learning lane; the primary artifact is `SDD.md` (single file while small; splits into `spec/` one-file-per-§ when it grows — atlas/exp2res precedent).
+
+## Current stage
+
+Tollgate is in **Refinement / Track B learning lane**. The owner writes the Go gateway core hands-on; agents may tutor, set assignments, critique, and improve core code with the owner, but may implement only peripheral work allowed below. Owner-written core and agent-written peripheral work must remain separate changes. Current refinement work is tracked in [#1](https://github.com/jointsome0-lgtm/tollgate/issues/1) and [#2](https://github.com/jointsome0-lgtm/tollgate/issues/2); neither issue's closure changes readiness automatically. The next implementation-ready milestone requires an explicit owner decision recorded in Tollgate canon.
 
 ## Learning lane (Track B, pair variant)
 
