@@ -7,3 +7,4 @@ Dated one-line decisions; rejected alternatives in parentheses. Rationale expand
 - 2026-07-11 — Scope: transport + metering + quota-aware routing, nothing else; contracts/retries/caching/auth are consumers' or nobody's. (Rejected: kitchen-sink gateway.)
 - 2026-07-11 — Serves the direct-API path only; the codex-exec subscription runtime (selfos 2026-07-10) stays outside. (Rejected: metering subscription agent traffic — different auth model, unsanctioned.)
 - 2026-07-11 — Name: tollgate. (Also considered: tally, sluice; rename is free until `go.mod` exists.)
+- 2026-07-16 — Readiness remains Refinement / Track B; the 2026-07-11 pair-learning decision stands, and the next implementation-ready milestone requires an explicit owner decision recorded in Tollgate canon. (Rejected: automatic promotion when a design/tooling issue closes; wholesale agent core implementation — defeats the learning purpose.)

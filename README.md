@@ -10,6 +10,6 @@ One OpenAI-compatible endpoint on localhost in front of every provider the pipel
 
 A TypeScript web dashboard visualizes the ledger: today's buckets, spend by model and pipeline, monthly rollups.
 
-**Status:** design (SDD draft), no code yet.
+**Status:** refinement / Track B learning lane; the SDD is draft and no core implementation exists yet. The owner writes the Go core hands-on; agents may implement permitted peripheral work in separate changes. Moving to the next implementation-ready milestone requires an explicit owner decision.
 
 **Learning lane:** the Go core is built hands-on by the owner — agents explain the concepts, critique, and improve it together with him; peripheral tooling is unrestricted. See `AGENTS.md`.
