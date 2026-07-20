@@ -28,4 +28,4 @@ This repository is public. Never commit real spend ledgers, API keys, `.env`, pr
 
 ## Skills
 
-Shared skills ship as the `sdd` plugin from the `selfos-skills` marketplace: `/plugin marketplace add jointsome0-lgtm/selfos-skills`, then `/plugin install sdd@selfos` (`/sdd:grill-sdd` to grill the spec).
+Shared skills install from the `selfos-skills` Agent Skills catalog: `npx skills add jointsome0-lgtm/selfos-skills --skill grill-sdd slice sdd-conventions --agent claude-code --global --yes` (`/grill-sdd` to grill the spec; full catalog: `--skill '*'`).
