@@ -11,7 +11,7 @@ policy) and applies to Claude Code in full. The spec is [SDD.md](SDD.md)
 
 Claude-only rule — the reason is Fable-specific, and in AGENTS.md it would just tell Codex to delegate to itself. Ecosystem-wide; the full version lives in ephemeris's CLAUDE.md.
 
-Adversarial security / threat-model reviews — red-teaming the SDD, abuse-case analysis of the proxy surface, attack-surface probing of future code — are **delegated to Codex** (`codex:rescue` or the codex plugin), not run by Claude in the first person.
+Adversarial security / threat-model reviews — red-teaming the SDD, abuse-case analysis of the proxy surface, attack-surface probing of future code — are **delegated to Codex** (a direct `codex exec` with a self-contained prompt), not run by Claude in the first person.
 
 - Reason, so nobody "fixes" this later: Fable's dual-use safeguards are documented (anthropic.com, Fable 5 announcement) to fall back to Claude Opus 4.8 on cybersecurity framing — a first-person adversarial pass can silently switch models and drop the thread mid-task. Codex is unaffected and gives a genuinely independent adversarial view.
 - Claude's role is the correctness half (§ consistency, invariants, plan alignment) and converging Codex's findings with its own.
@@ -28,7 +28,7 @@ copy.
 |----------|------|--------------|-------|
 | gpt-5.6  | 9    | 8.9          | 7     |
 | sonnet-5 | 5    | 5            | 7     |
-| opus-4.8 | 4    | 7            | 8     |
+| opus-5   | 3    | 8.5          | 8.5   |
 | fable-5  | 2    | 9            | 9     |
 
 How to apply:
@@ -45,17 +45,21 @@ How to apply:
 - Bulk/mechanical work (clear-spec implementation, data analysis, migrations):
   gpt-5.6 — it's effectively free.
 - Anything user-facing (UI, copy, API design) needs taste ≥ 7.
-- Reviews of plans/implementations: fable-5 or opus-4.8, optionally gpt-5.6 as
+- Reviews of plans/implementations: fable-5 or opus-5, optionally gpt-5.6 as
   an extra independent perspective.
-- Never use Haiku.
+- Fallback when Fable limits run out: fable-5 → opus-5 → gpt-5.6. Never use
+  Haiku. When gpt-5.6 held the pen, independent review of that work goes to a
+  Claude session (fable-5, otherwise opus-5); degrading never weakens review
+  independence.
 - Mechanics: gpt-5.6 is only reachable through the Codex CLI — `codex exec` /
   `codex review` (my `~/.codex/config.toml` defaults to `gpt-5.6-sol` at xhigh
-  effort). Use the codex plugin skills (`codex:rescue` for delegated
-  diagnosis/fix passes, `codex:setup` for CLI health checks); for work they
-  don't cover (investigation, data analysis, verification), run
-  `codex exec -s read-only` directly with a self-contained prompt, and drop the
-  sandbox flag only when codex must edit files.
-- Claude models (sonnet-5, opus-4.8, fable-5) run via the Agent/Workflow model
+  effort). Always run `codex exec` directly via Bash
+  with a self-contained prompt you wrote: `-s read-only` for pure
+  reading/analysis; `-s workspace-write` when it must edit files OR run
+  tests/builds — test runs write caches and temp state, so read-only makes
+  them fail or stall (this produced a false "verify.py hangs" finding once).
+  Health check: `codex --version` plus a trivial exec.
+- Claude models (sonnet-5, opus-5, fable-5) run via the Agent/Workflow model
   parameter.
 
 Using gpt-5.6 inside workflows and subagents (the model parameter only takes
