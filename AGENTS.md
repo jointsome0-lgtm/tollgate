@@ -29,3 +29,5 @@ This repository is public. Never commit real spend ledgers, API keys, `.env`, pr
 ## Skills
 
 Shared skills install from the `selfos-skills` Agent Skills catalog: `npx skills add jointsome0-lgtm/selfos-skills --skill grill-sdd slice sdd-conventions --agent claude-code --global --yes` (`/grill-sdd` to grill the spec; full catalog: `--skill '*'`).
+
+Git worktrees: create them only in `.worktrees/<name>` inside the repo (globally gitignored via `~/.config/git/ignore`), never as sibling directories.
