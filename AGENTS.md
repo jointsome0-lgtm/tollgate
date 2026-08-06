@@ -31,3 +31,11 @@ This repository is public. Never commit real spend ledgers, API keys, `.env`, pr
 Shared skills install from the `selfos-skills` Agent Skills catalog: `npx skills add jointsome0-lgtm/selfos-skills --skill grill-sdd slice sdd-conventions --agent claude-code --global --yes` (`/grill-sdd` to grill the spec; full catalog: `--skill '*'`).
 
 Git worktrees: create them only in `.worktrees/<name>` inside the repo (globally gitignored via `~/.config/git/ignore`), never as sibling directories. Any work that will open a PR branches and builds in such a worktree, never in the primary checkout — the primary checkout stays on a clean `main` so parallel sessions don't fight for its index. Trivial read-only work and single-file doc edits on a clean main need no worktree. Remove the worktree and delete its local branch once its PR merges.
+
+## Style
+
+- Avoid code comments unless explicitly asked to add comments.
+- Deliver what was asked, at the scope asked — no extra features,
+  refactoring, or abstractions beyond the task.
+- In prose (PR text, docs, summaries): lead with the outcome, cut
+  anything that doesn't change what the reader does next.
